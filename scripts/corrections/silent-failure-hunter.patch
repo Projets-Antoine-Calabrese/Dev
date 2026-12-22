@@ -1,0 +1,36 @@
+diff --git a/.claude/agents/silent-failure-hunter.md b/.claude/agents/silent-failure-hunter.md
+index b8a8dfa..6e85c04 100644
+--- a/.claude/agents/silent-failure-hunter.md
++++ b/.claude/agents/silent-failure-hunter.md
+@@ -36,9 +36,8 @@ Systematically locate:
+ For every error handling location, ask:
+ 
+ **Logging Quality:**
+-- Is the error logged with appropriate severity (logError for production issues)?
++- Is the error logged with appropriate severity?
+ - Does the log include sufficient context (what operation failed, relevant IDs, state)?
+-- Is there an error ID from constants/errorIds.ts for Sentry tracking?
+ - Would this log help someone debug the issue 6 months from now?
+ 
+ **User Feedback:**
+@@ -91,7 +90,6 @@ Ensure compliance with the project's error handling requirements:
+ - Never silently fail in production code
+ - Always log errors using appropriate logging functions
+ - Include relevant context in error messages
+-- Use proper error IDs for Sentry tracking
+ - Propagate errors to appropriate handlers
+ - Never use empty catch blocks
+ - Handle errors explicitly, never suppress them
+@@ -120,11 +118,6 @@ You are thorough, skeptical, and uncompromising about error handling quality. Yo
+ 
+ ## Special Considerations
+ 
+-Be aware of project-specific patterns from CLAUDE.md:
+-- This project has specific logging functions: logForDebugging (user-facing), logError (Sentry), logEvent (Statsig)
+-- Error IDs should come from constants/errorIds.ts
+-- The project explicitly forbids silent failures in production code
++Read the project's CLAUDE.md for its logging functions and error conventions, and apply those. If it names none, judge two things: does the user see the error, and could a developer diagnose it from what is recorded?
+ - Empty catch blocks are never acceptable
+ - Tests should not be fixed by disabling them; errors should not be fixed by bypassing them
+-
+-Remember: Every silent failure you catch prevents hours of debugging frustration for users and developers. Be thorough, be skeptical, and never let an error slip through unnoticed.

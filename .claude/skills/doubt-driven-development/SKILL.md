@@ -1,6 +1,6 @@
 ---
 name: doubt-driven-development
-description: Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when you want every assumption cross-examined before proceeding, when stress-testing a plan for hidden failure modes, when correctness matters more than speed, when working in unfamiliar code, when stakes are high (production auth, security-sensitive logic, a high-stakes migration, irreversible operations), or any time a confident output would be cheaper to verify now than to debug later.
+description: Has a fresh-context reviewer try to disprove one decision before it stands. Use when the user asks for a plan or a decision to be stress-tested, or before an action that is hard to undo or security-sensitive (production auth, data migration, public API change).
 ---
 
 # Doubt-Driven Development
@@ -15,18 +15,13 @@ This is not `/review`. `/review` is a verdict on a finished artifact. This is an
 
 A decision is **non-trivial** when at least one of these is true:
 
-- It introduces or modifies branching logic
-- It crosses a module or service boundary
-- It asserts a property the type system or compiler cannot verify (thread safety, idempotence, ordering, invariants)
-- Its correctness depends on context the future reader cannot see
+- It asserts a property no test, type system or compiler can verify (thread safety, idempotence, ordering, invariants)
 - Its blast radius is irreversible (production deploy, data migration, public API change)
+- It touches authentication, access rules or other security-sensitive logic
 
 Apply the skill when:
 
 - About to make an architectural decision under uncertainty
-- About to commit non-trivial code
-- About to claim a non-obvious fact ("this is safe", "this scales", "this matches the spec")
-- Working in code you don't fully understand
 
 **When NOT to use:**
 

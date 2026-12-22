@@ -1,0 +1,13 @@
+diff --git a/.claude/agents/code-explorer.md b/.claude/agents/code-explorer.md
+index e0f667e..cea0e6b 100644
+--- a/.claude/agents/code-explorer.md
++++ b/.claude/agents/code-explorer.md
+@@ -1,7 +1,7 @@
+ ---
+ name: code-explorer
+ description: Deeply analyzes existing codebase features by tracing execution paths, mapping architecture layers, understanding patterns and abstractions, and documenting dependencies to inform new development
+-tools: Glob, Grep, LS, Read, NotebookRead, WebFetch, TodoWrite, WebSearch, KillShell, BashOutput
++tools: Glob, Grep, Read, WebFetch, WebSearch
+ model: sonnet
+ color: yellow
+ ---
